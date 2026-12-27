@@ -1,0 +1,682 @@
+{
+  "params": {
+    "rev": "RevI_CFD_Verified_100pct_Pass",
+    "box_w": 384.0,
+    "box_d": 292.0,
+    "box_h": 248.0,
+    "cav_xs": [
+      -86.0,
+      0.0,
+      86.0
+    ],
+    "oven_cy": -30.0,
+    "oven_cz": 72.0,
+    "fish_len": 104.0,
+    "fish_w": 44.0,
+    "fish_t": 22.0
+  },
+  "parts": [
+    {
+      "name": "01a_EPDM_Carrier_Mounts",
+      "material": "dark_epdm_rubber",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/01a_EPDM_Carrier_Mounts.stl",
+      "volume_cm3": 28.12,
+      "bbox_mm": {
+        "xmin": -172.0,
+        "xmax": 172.0,
+        "ymin": -132.0,
+        "ymax": 132.0,
+        "zmin": 0.0,
+        "zmax": 8.0
+      }
+    },
+    {
+      "name": "01b_Rack_Mount_SubPlate",
+      "material": "anodized_dark_chassis",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/01b_Rack_Mount_SubPlate.stl",
+      "volume_cm3": 448.51,
+      "bbox_mm": {
+        "xmin": -192.0,
+        "xmax": 192.0,
+        "ymin": -146.0,
+        "ymax": 146.0,
+        "zmin": 8.0,
+        "zmax": 12.0
+      }
+    },
+    {
+      "name": "02a_Ultra28L_EPP_Box_Cutaway",
+      "material": "charcoal_epp_foam",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/02a_Ultra28L_EPP_Box_Cutaway.stl",
+      "volume_cm3": 3033.98,
+      "bbox_mm": {
+        "xmin": -192.0,
+        "xmax": 192.0,
+        "ymin": -146.0,
+        "ymax": 146.0,
+        "zmin": 12.0,
+        "zmax": 248.0
+      }
+    },
+    {
+      "name": "03a_Slim22mm_SinglePCB_Deck",
+      "material": "dark_pcb_bezel",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/03a_Slim22mm_SinglePCB_Deck.stl",
+      "volume_cm3": 1585.57,
+      "bbox_mm": {
+        "xmin": -177.0,
+        "xmax": 168.0,
+        "ymin": -88.0,
+        "ymax": 126.0,
+        "zmin": 20.0,
+        "zmax": 42.0
+      }
+    },
+    {
+      "name": "03b_CeramicFoil_Oven_Pad",
+      "material": "embossed_foil_ceramic",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/03b_CeramicFoil_Oven_Pad.stl",
+      "volume_cm3": 271.03,
+      "bbox_mm": {
+        "xmin": -148.0,
+        "xmax": 148.0,
+        "ymin": -86.5,
+        "ymax": 28.0,
+        "zmin": 42.0,
+        "zmax": 50.0
+      }
+    },
+    {
+      "name": "06a_Lower_3Cav_RevI_EmbossedPlaten",
+      "material": "gunmetal_ptfe_aluminum",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/06a_Lower_3Cav_RevI_EmbossedPlaten.stl",
+      "volume_cm3": 559.92,
+      "bbox_mm": {
+        "xmin": -140.0,
+        "xmax": 140.0,
+        "ymin": -86.5,
+        "ymax": 28.0,
+        "zmin": 50.0,
+        "zmax": 72.0
+      }
+    },
+    {
+      "name": "06b_Tight28mm_PEEK_ConfinedTunnels",
+      "material": "peek_amber_polymer",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/06b_Tight28mm_PEEK_ConfinedTunnels.stl",
+      "volume_cm3": 347.13,
+      "bbox_mm": {
+        "xmin": -140.0,
+        "xmax": 140.0,
+        "ymin": -86.5,
+        "ymax": 28.0,
+        "zmin": 72.2,
+        "zmax": 98.0
+      }
+    },
+    {
+      "name": "06i_Retractable_Front_PTFE_DamGate",
+      "material": "ptfe_dam_cyan",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/06i_Retractable_Front_PTFE_DamGate.stl",
+      "volume_cm3": 76.15,
+      "bbox_mm": {
+        "xmin": -146.0,
+        "xmax": 146.0,
+        "ymin": -92.5,
+        "ymax": -87.0,
+        "zmin": 50.0,
+        "zmax": 98.0
+      }
+    },
+    {
+      "name": "06c_Vented_Telescopic_Upper_Pistons",
+      "material": "gunmetal_ptfe_aluminum",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/06c_Vented_Telescopic_Upper_Pistons.stl",
+      "volume_cm3": 552.33,
+      "bbox_mm": {
+        "xmin": -140.0,
+        "xmax": 140.0,
+        "ymin": -85.7,
+        "ymax": 24.2,
+        "zmin": 83.5,
+        "zmax": 117.8
+      }
+    },
+    {
+      "name": "06j_Top_SteamVent_PTFE_Caps",
+      "material": "white_ptfe_blade",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/06j_Top_SteamVent_PTFE_Caps.stl",
+      "volume_cm3": 4.55,
+      "bbox_mm": {
+        "xmin": -98.0,
+        "xmax": 98.0,
+        "ymin": -45.0,
+        "ymax": -15.0,
+        "zmin": 118.0,
+        "zmax": 121.8
+      }
+    },
+    {
+      "name": "06d_Lower_48V_Heaters",
+      "material": "copper_metal",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/06d_Lower_48V_Heaters.stl",
+      "volume_cm3": 25.12,
+      "bbox_mm": {
+        "xmin": -146.0,
+        "xmax": 146.0,
+        "ymin": -71.7,
+        "ymax": 11.7,
+        "zmin": 51.3,
+        "zmax": 58.7
+      }
+    },
+    {
+      "name": "06e_Upper_48V_Heaters",
+      "material": "copper_metal",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/06e_Upper_48V_Heaters.stl",
+      "volume_cm3": 17.63,
+      "bbox_mm": {
+        "xmin": -146.0,
+        "xmax": 146.0,
+        "ymin": -71.1,
+        "ymax": 11.1,
+        "zmin": 110.5,
+        "zmax": 116.7
+      }
+    },
+    {
+      "name": "06f_QuickSwap_4Season_Latches",
+      "material": "anodized_red_latch",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/06f_QuickSwap_4Season_Latches.stl",
+      "volume_cm3": 4.83,
+      "bbox_mm": {
+        "xmin": -146.2,
+        "xmax": 146.2,
+        "ymin": -42.0,
+        "ymax": -18.0,
+        "zmin": 56.0,
+        "zmax": 117.0
+      }
+    },
+    {
+      "name": "06g_Flush_SideCam_Clamps",
+      "material": "polished_chrome",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/06g_Flush_SideCam_Clamps.stl",
+      "volume_cm3": 121.55,
+      "bbox_mm": {
+        "xmin": -164.0,
+        "xmax": 164.0,
+        "ymin": -78.0,
+        "ymax": 18.0,
+        "zmin": 42.0,
+        "zmax": 123.0
+      }
+    },
+    {
+      "name": "06h_Auto_PTFE_Ejector_Bar",
+      "material": "white_ptfe_blade",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/06h_Auto_PTFE_Ejector_Bar.stl",
+      "volume_cm3": 5.42,
+      "bbox_mm": {
+        "xmin": -116.0,
+        "xmax": 116.0,
+        "ymin": 28.4,
+        "ymax": 32.0,
+        "zmin": 98.5,
+        "zmax": 105.0
+      }
+    },
+    {
+      "name": "07a_Fish_Shell_Cav1",
+      "material": "golden_baked_pastry",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/07a_Fish_Shell_Cav1.stl",
+      "volume_cm3": 14.63,
+      "bbox_mm": {
+        "xmin": -107.6,
+        "xmax": -64.4,
+        "ymin": -80.1,
+        "ymax": 21.0,
+        "zmin": 61.5,
+        "zmax": 82.5
+      }
+    },
+    {
+      "name": "07b_Fish_Core_Cav1_RedBean",
+      "material": "red_bean_paste",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/07b_Fish_Core_Cav1_RedBean.stl",
+      "volume_cm3": 35.76,
+      "bbox_mm": {
+        "xmin": -103.6,
+        "xmax": -68.4,
+        "ymin": -75.9,
+        "ymax": 16.9,
+        "zmin": 64.3,
+        "zmax": 79.7
+      }
+    },
+    {
+      "name": "07a_Fish_Shell_Cav2",
+      "material": "golden_baked_pastry",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/07a_Fish_Shell_Cav2.stl",
+      "volume_cm3": 14.63,
+      "bbox_mm": {
+        "xmin": -21.6,
+        "xmax": 21.6,
+        "ymin": -80.1,
+        "ymax": 21.0,
+        "zmin": 61.5,
+        "zmax": 82.5
+      }
+    },
+    {
+      "name": "07b_Fish_Core_Cav2_RB",
+      "material": "red_bean_paste",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/07b_Fish_Core_Cav2_RB.stl",
+      "volume_cm3": 6.64,
+      "bbox_mm": {
+        "xmin": -17.6,
+        "xmax": 0.2,
+        "ymin": -29.4,
+        "ymax": 16.9,
+        "zmin": 62.8,
+        "zmax": 79.7
+      }
+    },
+    {
+      "name": "07c_Fish_Core_Cav2_CU",
+      "material": "custard_cream",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/07c_Fish_Core_Cav2_CU.stl",
+      "volume_cm3": 17.18,
+      "bbox_mm": {
+        "xmin": -17.4,
+        "xmax": 17.4,
+        "ymin": -75.9,
+        "ymax": -30.6,
+        "zmin": 64.3,
+        "zmax": 79.7
+      }
+    },
+    {
+      "name": "07a_Fish_Shell_Cav3",
+      "material": "golden_baked_pastry",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/07a_Fish_Shell_Cav3.stl",
+      "volume_cm3": 14.63,
+      "bbox_mm": {
+        "xmin": 64.4,
+        "xmax": 107.6,
+        "ymin": -80.1,
+        "ymax": 21.0,
+        "zmin": 61.5,
+        "zmax": 82.5
+      }
+    },
+    {
+      "name": "07b_Fish_Core_Cav3_Custard",
+      "material": "custard_cream",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/07b_Fish_Core_Cav3_Custard.stl",
+      "volume_cm3": 35.76,
+      "bbox_mm": {
+        "xmin": 68.4,
+        "xmax": 103.6,
+        "ymin": -75.9,
+        "ymax": 16.9,
+        "zmin": 64.3,
+        "zmax": 79.7
+      }
+    },
+    {
+      "name": "05e_Single_Index_XRail",
+      "material": "polished_chrome",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/05e_Single_Index_XRail.stl",
+      "volume_cm3": 44.63,
+      "bbox_mm": {
+        "xmin": -172.0,
+        "xmax": 172.0,
+        "ymin": 49.0,
+        "ymax": 63.0,
+        "zmin": 42.0,
+        "zmax": 122.0
+      }
+    },
+    {
+      "name": "05l_YLaydown_Traverse_SlideRods",
+      "material": "anodized_blue_bayonet",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/05l_YLaydown_Traverse_SlideRods.stl",
+      "volume_cm3": 1.73,
+      "bbox_mm": {
+        "xmin": -17.5,
+        "xmax": 17.5,
+        "ymin": 33.5,
+        "ymax": 62.0,
+        "zmin": 103.5,
+        "zmax": 109.5
+      }
+    },
+    {
+      "name": "05f_Traversing_YLaydown_CoAxial_Head",
+      "material": "brushed_stainless_steel",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/05f_Traversing_YLaydown_CoAxial_Head.stl",
+      "volume_cm3": 44.16,
+      "bbox_mm": {
+        "xmin": -20.0,
+        "xmax": 20.0,
+        "ymin": 30.5,
+        "ymax": 62.0,
+        "zmin": 54.0,
+        "zmax": 121.0
+      }
+    },
+    {
+      "name": "05g_RearCompact_Brass_3WayValve",
+      "material": "machined_brass",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/05g_RearCompact_Brass_3WayValve.stl",
+      "volume_cm3": 6.65,
+      "bbox_mm": {
+        "xmin": -11.5,
+        "xmax": 11.5,
+        "ymin": 62.5,
+        "ymax": 78.5,
+        "zmin": 72.5,
+        "zmax": 95.5
+      }
+    },
+    {
+      "name": "05h_Inner_17mm_CoreTube",
+      "material": "copper_metal",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/05h_Inner_17mm_CoreTube.stl",
+      "volume_cm3": 0.57,
+      "bbox_mm": {
+        "xmin": -8.5,
+        "xmax": 8.5,
+        "ymin": 31.2,
+        "ymax": 47.0,
+        "zmin": 75.5,
+        "zmax": 92.5
+      }
+    },
+    {
+      "name": "05i_Bayonet_Lock_Collar",
+      "material": "anodized_blue_bayonet",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/05i_Bayonet_Lock_Collar.stl",
+      "volume_cm3": 0.9,
+      "bbox_mm": {
+        "xmin": -16.0,
+        "xmax": 16.0,
+        "ymin": 34.8,
+        "ymax": 38.0,
+        "zmin": 68.0,
+        "zmax": 100.0
+      }
+    },
+    {
+      "name": "05a_PreHeat_55C_Barrels_SS",
+      "material": "brushed_stainless_steel",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/05a_PreHeat_55C_Barrels_SS.stl",
+      "volume_cm3": 109.99,
+      "bbox_mm": {
+        "xmin": -112.0,
+        "xmax": 104.0,
+        "ymin": 83.2,
+        "ymax": 106.8,
+        "zmin": 42.0,
+        "zmax": 99.8
+      }
+    },
+    {
+      "name": "05b_Copper_240W_PreHeat_Bands",
+      "material": "preheat_copper_glow",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/05b_Copper_240W_PreHeat_Bands.stl",
+      "volume_cm3": 11.0,
+      "bbox_mm": {
+        "xmin": -96.0,
+        "xmax": 90.0,
+        "ymin": 81.8,
+        "ymax": 108.2,
+        "zmin": 74.8,
+        "zmax": 101.2
+      }
+    },
+    {
+      "name": "05c_Cool_14C_Dough_Manifold",
+      "material": "anodized_blue_bayonet",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/05c_Cool_14C_Dough_Manifold.stl",
+      "volume_cm3": 32.38,
+      "bbox_mm": {
+        "xmin": -158.0,
+        "xmax": -118.0,
+        "ymin": 84.0,
+        "ymax": 108.0,
+        "zmin": 74.0,
+        "zmax": 108.0
+      }
+    },
+    {
+      "name": "05d_Compact_Worm_Auger_Drives",
+      "material": "dark_motor_housing",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/05d_Compact_Worm_Auger_Drives.stl",
+      "volume_cm3": 107.25,
+      "bbox_mm": {
+        "xmin": -156.0,
+        "xmax": 156.0,
+        "ymin": 84.0,
+        "ymax": 110.0,
+        "zmin": 42.0,
+        "zmax": 104.0
+      }
+    },
+    {
+      "name": "05k_Gravity_Drop_Feed_Spouts",
+      "material": "brushed_stainless_steel",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/05k_Gravity_Drop_Feed_Spouts.stl",
+      "volume_cm3": 46.77,
+      "bbox_mm": {
+        "xmin": -148.0,
+        "xmax": 67.5,
+        "ymin": 84.0,
+        "ymax": 106.0,
+        "zmin": 100.6,
+        "zmax": 148.0
+      }
+    },
+    {
+      "name": "08a_PTFE_30deg_Chute_Ramp",
+      "material": "white_ptfe_blade",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/08a_PTFE_30deg_Chute_Ramp.stl",
+      "volume_cm3": 31.36,
+      "bbox_mm": {
+        "xmin": -134.0,
+        "xmax": 134.0,
+        "ymin": -133.0,
+        "ymax": -94.0,
+        "zmin": 43.0,
+        "zmax": 69.0
+      }
+    },
+    {
+      "name": "08b_Clear_PC_AntiBounce_Hood",
+      "material": "clear_polycarbonate",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/08b_Clear_PC_AntiBounce_Hood.stl",
+      "volume_cm3": 45.08,
+      "bbox_mm": {
+        "xmin": -136.0,
+        "xmax": 136.0,
+        "ymin": -133.0,
+        "ymax": -94.0,
+        "zmin": 46.0,
+        "zmax": 106.0
+      }
+    },
+    {
+      "name": "08c_Front_3pc_Crisp_Drawer",
+      "material": "brushed_stainless_steel",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/08c_Front_3pc_Crisp_Drawer.stl",
+      "volume_cm3": 71.55,
+      "bbox_mm": {
+        "xmin": -140.0,
+        "xmax": 140.0,
+        "ymin": -142.0,
+        "ymax": -95.0,
+        "zmin": 20.0,
+        "zmax": 43.0
+      }
+    },
+    {
+      "name": "08d_Drawer_Pull_Handle",
+      "material": "safety_orange_handle",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/08d_Drawer_Pull_Handle.stl",
+      "volume_cm3": 7.95,
+      "bbox_mm": {
+        "xmin": -52.0,
+        "xmax": 52.0,
+        "ymin": -149.0,
+        "ymax": -142.0,
+        "zmin": 26.0,
+        "zmax": 37.0
+      }
+    },
+    {
+      "name": "03c_OvenRoof_CeramicFoil_VentedShield",
+      "material": "embossed_foil_ceramic",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/03c_OvenRoof_CeramicFoil_VentedShield.stl",
+      "volume_cm3": 544.61,
+      "bbox_mm": {
+        "xmin": -176.0,
+        "xmax": 176.0,
+        "ymin": -134.0,
+        "ymax": 130.0,
+        "zmin": 124.0,
+        "zmax": 130.0
+      }
+    },
+    {
+      "name": "03d_RamAir_12mm_Channel_Fins",
+      "material": "anodized_blue_bayonet",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/03d_RamAir_12mm_Channel_Fins.stl",
+      "volume_cm3": 46.85,
+      "bbox_mm": {
+        "xmin": -174.0,
+        "xmax": 174.0,
+        "ymin": -124.0,
+        "ymax": 120.0,
+        "zmin": 130.0,
+        "zmax": 142.0
+      }
+    },
+    {
+      "name": "03e_Idle_15W_Flush_Fan",
+      "material": "dark_motor_housing",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/03e_Idle_15W_Flush_Fan.stl",
+      "volume_cm3": 6.55,
+      "bbox_mm": {
+        "xmin": -22.0,
+        "xmax": 22.0,
+        "ymin": 114.0,
+        "ymax": 130.0,
+        "zmin": 130.5,
+        "zmax": 141.5
+      }
+    },
+    {
+      "name": "03f_ColdDeck_6mm_EPP_Floor",
+      "material": "charcoal_epp_foam",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/03f_ColdDeck_6mm_EPP_Floor.stl",
+      "volume_cm3": 550.59,
+      "bbox_mm": {
+        "xmin": -176.0,
+        "xmax": 176.0,
+        "ymin": -134.0,
+        "ymax": 130.0,
+        "zmin": 142.0,
+        "zmax": 148.0
+      }
+    },
+    {
+      "name": "04e_LayFlat_DropIn_PouchTray",
+      "material": "brushed_stainless_steel",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/04e_LayFlat_DropIn_PouchTray.stl",
+      "volume_cm3": 501.43,
+      "bbox_mm": {
+        "xmin": -174.0,
+        "xmax": 174.0,
+        "ymin": -130.0,
+        "ymax": 128.0,
+        "zmin": 148.0,
+        "zmax": 226.0
+      }
+    },
+    {
+      "name": "04b_LayFlat_Pouch_Dough",
+      "material": "dough_pouch_cream",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/04b_LayFlat_Pouch_Dough.stl",
+      "volume_cm3": 1834.54,
+      "bbox_mm": {
+        "xmin": -170.5,
+        "xmax": -72.0,
+        "ymin": -128.0,
+        "ymax": 124.0,
+        "zmin": 151.0,
+        "zmax": 225.0
+      }
+    },
+    {
+      "name": "04c_LayFlat_Pouch_RedBean",
+      "material": "red_bean_paste",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/04c_LayFlat_Pouch_RedBean.stl",
+      "volume_cm3": 2496.55,
+      "bbox_mm": {
+        "xmin": -67.0,
+        "xmax": 67.0,
+        "ymin": -128.0,
+        "ymax": 124.0,
+        "zmin": 151.0,
+        "zmax": 225.0
+      }
+    },
+    {
+      "name": "04d_LayFlat_Pouch_Custard",
+      "material": "custard_cream",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/04d_LayFlat_Pouch_Custard.stl",
+      "volume_cm3": 1834.54,
+      "bbox_mm": {
+        "xmin": 72.0,
+        "xmax": 170.5,
+        "ymin": -128.0,
+        "ymax": 124.0,
+        "zmin": 151.0,
+        "zmax": 225.0
+      }
+    },
+    {
+      "name": "04a_TopFlat_4C_PCM_GelPacks",
+      "material": "ice_blue_pcm_gel",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/04a_TopFlat_4C_PCM_GelPacks.stl",
+      "volume_cm3": 809.65,
+      "bbox_mm": {
+        "xmin": -170.0,
+        "xmax": 170.0,
+        "ymin": -124.0,
+        "ymax": 120.0,
+        "zmin": 226.5,
+        "zmax": 236.5
+      }
+    },
+    {
+      "name": "04f_Lid_Integrated_LeafSprings",
+      "material": "spring_steel_silver",
+      "path": "/Users/juhwan/Documents/boong-machine/cad/m3_ultra/parts_revI/04f_Lid_Integrated_LeafSprings.stl",
+      "volume_cm3": 128.72,
+      "bbox_mm": {
+        "xmin": -146.0,
+        "xmax": 146.0,
+        "ymin": -110.0,
+        "ymax": 108.0,
+        "zmin": 237.5,
+        "zmax": 246.0
+      }
+    }
+  ],
+  "audit": {
+    "interferences": [],
+    "invalid_solids": []
+  }
+}

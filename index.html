@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOONG-M3-Ultra Rev I — ESP32-C3 C++ WASM 3D Digital Twin</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- TOP ENGINEERING HEADER BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot-live" id="liveDot"></span>
+        <div>
+          <h1>BOONG-M3-Ultra <span class="badge-rev">Rev I</span></h1>
+          <div class="subtitle">27.81L 오토바이 3구 자동조리 · 실물 CAD STL 47종 + <code id="fwTag">ESP32-C3 C++17 WebAssembly (boong_fw.wasm)</code> LIVE</div>
+        </div>
+      </div>
+
+      <div class="fsm-banner" id="fsmBanner">
+        <div class="fsm-state-code" id="fsmStateCode">IDLE</div>
+        <div class="fsm-state-ko" id="fsmStateKo">대기 중...</div>
+      </div>
+
+      <div class="top-controls">
+        <div class="seg-group" id="speedGroup" title="시뮬레이션 배속 (C++ WASM 펌웨어는 항상 50Hz 고정 스텝 실행)">
+          <button class="seg-btn" data-speed="1">1×</button>
+          <button class="seg-btn active" data-speed="5">5×</button>
+          <button class="seg-btn" data-speed="15">15×</button>
+          <button class="seg-btn" data-speed="30">30×</button>
+        </div>
+        <button class="btn-icon" id="btnPause" title="일시정지 / 재개">⏸ 일시정지</button>
+        <button class="btn-icon" id="btnReset" title="펌웨어 및 물리 상태 초기화">↺ 초기화</button>
+      </div>
+    </header>
+
+    <!-- MAIN 3-COLUMN COCKPIT -->
+    <main class="workspace">
+      <!-- LEFT PANEL: ORDER, GPS ETA-SYNC, ROAD HAZARDS & FAULT LAB -->
+      <aside class="panel panel-left">
+        <section class="card">
+          <div class="card-title">1. 배달 주문 & GPS ETA-Sync</div>
+          <div class="flavor-grid">
+            <label>
+              <span>1구 (좌 -86mm)</span>
+              <select id="selCav1">
+                <option value="1" selected>통팥 (Red Bean)</option>
+                <option value="2">반반 (Half-Half)</option>
+                <option value="3">슈크림 (Custard)</option>
+              </select>
+            </label>
+            <label>
+              <span>2구 (중 0mm)</span>
+              <select id="selCav2">
+                <option value="1">통팥 (Red Bean)</option>
+                <option value="2" selected>반반 (Half-Half)</option>
+                <option value="3">슈크림 (Custard)</option>
+              </select>
+            </label>
+            <label>
+              <span>3구 (우 +86mm)</span>
+              <select id="selCav3">
+                <option value="1">통팥 (Red Bean)</option>
+                <option value="2">반반 (Half-Half)</option>
+                <option value="3" selected>슈크림 (Custard)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-hdr">
+              <span>목적지 도착예정 (GPS ETA)</span>
+              <strong id="etaSliderVal">170초 (2분 50초)</strong>
+            </div>
+            <input type="range" id="etaSlider" min="60" max="300" step="5" value="170" />
+            <div class="hint-line">조리 소요 136초 → ETA ≤ 151초 시점 자동 점화!</div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btnOrderEta">🛰 ETA 싱크 주문</button>
+            <button class="btn btn-accent" id="btnOrderNow">🔥 즉시 조리 시작</button>
+          </div>
+          <button class="btn btn-success full-w" id="btnPickup" disabled>📦 고객 픽업 확인 (서랍 닫기)</button>
+        </section>
+
+        <section class="card">
+          <div class="card-title">2. 오토바이 주행 & 노면 외란 주입</div>
+          <div class="slider-row">
+            <div class="slider-hdr">
+              <span>주행 속도 (12mm 램에어 냉각 연동)</span>
+              <strong id="speedSliderVal">34 km/h</strong>
+            </div>
+            <input type="range" id="speedSlider" min="0" max="75" step="1" value="34" />
+          </div>
+          <label class="toggle-row">
+            <input type="checkbox" id="chkAutoRoute" checked />
+            <span>도심 배달 자율 주행 (ETA 감소 & 주기적 노면 충격)</span>
+          </label>
+          <div class="hazard-grid">
+            <button class="btn btn-warn" data-hazard="swerve_r">↪ 40° 우회전</button>
+            <button class="btn btn-warn" data-hazard="swerve_l">↩ 40° 좌회전</button>
+            <button class="btn btn-danger-soft" data-hazard="brake">🛑 0.88G 급제동</button>
+            <button class="btn btn-danger-soft" data-hazard="pothole">💥 2.50G 포트홀</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title">3. 5중 안전 인터록 고장 주입 (HIL Lab)</div>
+          <div class="fault-list">
+            <label class="fault-toggle">
+              <input type="checkbox" id="injDamJam" />
+              <span><b>[Rev I] M7 댐 게이트 걸림</b> (토출 차단 검증)</span>
+            </label>
+            <label class="fault-toggle">
+              <input type="checkbox" id="injLowBatt" />
+              <span><b>48V BSS 저전압 (41.2V)</b> (주행거리 보호)</span>
+            </label>
+            <label class="fault-toggle">
+              <input type="checkbox" id="injTcoTrip" />
+              <span><b>230°C 오븐 TCO 트립</b> (과열 하드웨어 컷)</span>
+            </label>
+            <label class="fault-toggle">
+              <input type="checkbox" id="injBarrelHot" />
+              <span><b>95°C 배럴 컷오프</b> (앙금 탄화 방지)</span>
+            </label>
+            <label class="fault-toggle">
+              <input type="checkbox" id="injEstop" />
+              <span><b>측면 비상정지 (E-STOP)</b></span>
+            </label>
+          </div>
+          <button class="btn btn-outline full-w" id="btnClearFaults">🔧 고장 해제 & 안전 복귀</button>
+        </section>
+      </aside>
+
+      <!-- CENTER VIEWPORT: REAL REV I 3D CAD DIGITAL TWIN -->
+      <section class="viewport-wrap">
+        <div id="canvasHost"></div>
+
+        <!-- LOADING OVERLAY -->
+        <div id="loadingOverlay" class="loading-overlay">
+          <div class="spinner"></div>
+          <div id="loadingText">ESP32-C3 C++ WebAssembly 및 실물 Rev I 3D CAD 로딩 중...</div>
+        </div>
+
+        <!-- TOP-LEFT FLOATING VIEW CONTROLS -->
+        <div class="hud-top-left">
+          <button class="chip active" data-cam="hero">히어로 뷰</button>
+          <button class="chip" data-cam="mold">금형/노즐 클로즈업</button>
+          <button class="chip" data-cam="front">전면 댐/서랍</button>
+          <button class="chip" data-cam="rear">후면 55°C 배럴</button>
+          <button class="chip" data-cam="bike">오토바이 동역학</button>
+          <span class="chip-sep"></span>
+          <button class="chip toggle-on" id="btnCutaway">✂ 단면/투시 (X-Ray)</button>
+        </div>
+
+        <!-- TOP-RIGHT LIVE ALARM BADGES -->
+        <div class="hud-top-right" id="alarmBadges"></div>
+
+        <!-- BOTTOM FLOATING 3-CAVITY PROGRESS & KINEMATICS STRIP -->
+        <div class="hud-bottom">
+          <div class="cav-cards">
+            <div class="cav-card" id="cavCard0">
+              <div class="cav-hdr"><span>CAV 1 (-86mm)</span><span class="cav-flv" id="cavFlv0">통팥</span></div>
+              <div class="bar-track"><div class="bar-fill fill-dough" id="cavFill0"></div></div>
+              <div class="bar-track"><div class="bar-fill fill-bake" id="cavBake0"></div></div>
+              <div class="cav-meta"><span id="cavMeta0">충진 0% · 굽기 0%</span></div>
+            </div>
+            <div class="cav-card" id="cavCard1">
+              <div class="cav-hdr"><span>CAV 2 (0mm)</span><span class="cav-flv" id="cavFlv1">반반</span></div>
+              <div class="bar-track"><div class="bar-fill fill-dough" id="cavFill1"></div></div>
+              <div class="bar-track"><div class="bar-fill fill-bake" id="cavBake1"></div></div>
+              <div class="cav-meta"><span id="cavMeta1">충진 0% · 굽기 0%</span></div>
+            </div>
+            <div class="cav-card" id="cavCard2">
+              <div class="cav-hdr"><span>CAV 3 (+86mm)</span><span class="cav-flv" id="cavFlv2">슈크림</span></div>
+              <div class="bar-track"><div class="bar-fill fill-dough" id="cavFill2"></div></div>
+              <div class="bar-track"><div class="bar-fill fill-bake" id="cavBake2"></div></div>
+              <div class="cav-meta"><span id="cavMeta2">충진 0% · 굽기 0%</span></div>
+            </div>
+          </div>
+
+          <div class="kinematics-bar">
+            <span>M3-X: <b id="kX">0.0</b>mm</span>
+            <span>M8-Y: <b id="kY">+30.5</b>mm</span>
+            <span>M4-피스톤: <b id="kP">36.0</b>mm</span>
+            <span>M7-댐: <b id="kD">0.0</b>mm</span>
+            <span>M6-배출: <b id="kE">0.0</b>mm</span>
+            <span>누적생산: <b id="kTotal">0</b>마리</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: TELEMETRY, OSCILLOSCOPE & C++ FIRMWARE LOG -->
+      <aside class="panel panel-right">
+        <section class="card">
+          <div class="card-title">열역학 & 48V 전력 (≤26.7A 시분할)</div>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-lbl">하부 금형</div>
+              <div class="kpi-val hot" id="tLower">166.0°C</div>
+              <div class="kpi-sub">SSR <span id="dLower">0%</span></div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">상부 피스톤</div>
+              <div class="kpi-val hot" id="tUpper">165.0°C</div>
+              <div class="kpi-sub">SSR <span id="dUpper">0%</span></div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">55°C 배럴 벽면</div>
+              <div class="kpi-val warn" id="tBarWall">54.0°C</div>
+              <div class="kpi-sub">상한 73°C · <span id="dBar">0%</span></div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">배럴 앙금 코어</div>
+              <div class="kpi-val warn" id="tBarCore">51.0°C</div>
+              <div class="kpi-sub">목표 55°C</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">상단 냉장 데크</div>
+              <div class="kpi-val cold" id="tCold">4.2°C</div>
+              <div class="kpi-sub">팬 <span id="dFan">0%</span></div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">48V BSS 전류</div>
+              <div class="kpi-val pwr" id="iTot">0.0 A</div>
+              <div class="kpi-sub"><span id="vBss">50.2V</span> · <span id="pTot">0W</span></div>
+            </div>
+          </div>
+
+          <div class="meta-strip">
+            <span>GPS ETA: <b id="mEta">--</b>s</span>
+            <span>남은 조리: <b id="mRem">--</b>s</span>
+            <span>배치전력: <b id="mWh">0.0</b>Wh</span>
+            <span>동적 G: <b id="mImu">0.00</b>G</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title">실시간 오실로스코프 (온도 · 전류 · IMU)</div>
+          <canvas id="scopeCanvas" width="320" height="156"></canvas>
+          <div class="scope-legend">
+            <span><i style="background:#f97316"></i>금형 °C</span>
+            <span><i style="background:#facc15"></i>배럴 °C</span>
+            <span><i style="background:#38bdf8"></i>전류 A(×8)</span>
+            <span><i style="background:#f43f5e"></i>IMU G(×80)</span>
+          </div>
+        </section>
+
+        <section class="card card-log">
+          <div class="card-title">ESP32-C3 C++ WASM 펌웨어 실시간 콘솔</div>
+          <div class="event-log" id="eventLog"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
